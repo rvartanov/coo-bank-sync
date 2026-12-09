@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests -v
+      - name: Geen sleutels of state in de repo
+        run: |
+          if git ls-files | grep -Ei '\.(pem|key|csv)$|sessions\.json|config\.json'; then exit 1; fi
+          if git grep -nE 'BEGIN (RSA )?PRIVATE KEY' -- . ':!tests/*'; then exit 1; fi
