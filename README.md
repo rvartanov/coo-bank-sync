@@ -27,7 +27,7 @@ Haalt banktransacties en saldi op via [Enable Banking](https://enablebanking.com
 
 ## Gebruik in de cloud (Claude-cloudomgeving)
 
-Omgeving met netwerktoegang tot `api.enablebanking.com` en deze variabelen, door de eigenaar zelf ingevuld in de omgevingsinstellingen:
+Omgeving met netwerktoegang tot `api.enablebanking.com` en deze variabelen, door de beheerder zelf ingevuld in de omgevingsinstellingen:
 
 - `EB_APP_ID`: Application ID
 - `EB_PRIVATE_KEY`: inhoud van het .pem-bestand
@@ -38,7 +38,7 @@ Koppelen (per bank, elke ~180 dagen opnieuw):
 ```bash
 python3 eb_sync.py banks                         # exacte banknamen (N26 eventueel met --country DE)
 python3 eb_sync.py link-start --bank "ING"       # print de bank-URL
-# eigenaar opent de URL, keurt goed in de bank-app, en geeft de terug-URL (localhost?code=...&state=...)
+# de beheerder opent de URL, keurt goed in de bank-app, en geeft de terug-URL (localhost?code=...&state=...)
 python3 eb_sync.py link-finish --url "<terug-URL>"
 ```
 
